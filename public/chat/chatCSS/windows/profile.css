@@ -1,0 +1,243 @@
+/* Profile Modal Styles */
+.profile-modal {
+  display: none;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #dee2e6; /* Light gray overlay for light mode */
+  opacity: 0.97; /* Slightly transparent overlay */
+  z-index: 1050;
+  overflow-y: auto;
+  animation: fadeIn 0.5s ease-in-out; /* Smooth fade-in */
+}
+
+[data-theme="dark"] .profile-modal {
+  background-color: #212529; /* Dark gray overlay for dark mode */
+  opacity: 0.9; /* Same opacity for dark mode */
+}
+
+.profile-modal.active {
+  display: flex;
+}
+
+.profile-modal-content {
+  background: #ffffff; /* Light blue background for light mode, as in the screenshot */
+  border-radius: 12px;
+  box-shadow: 0 5px 25px rgb(0, 0, 0); /* Solid black shadow */
+  /* box-shadow-opacity: 0.15; Control shadow opacity separately */
+  width: 90%;
+  max-width: 400px;
+  padding: 30px;
+  position: relative;
+  border: none; /* Remove the border to match the screenshot */
+  transform: translateY(20px); /* Start position for animation */
+  opacity: 0;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+[data-theme="dark"] .profile-modal-content {
+  background: #000000; /* Black background for dark mode, as requested */
+}
+
+.profile-modal.active .profile-modal-content {
+  transform: translateY(0); /* Smooth slide-in */
+  opacity: 1;
+}
+
+/* Remove the geometric pattern to match the screenshot */
+.profile-modal-content::before {
+  content: none; /* Remove the geometric pattern */
+}
+
+.profile-header {
+  text-align: center;
+  margin-bottom: 20px; /* Reduced margin to match the screenshot */
+  position: relative;
+}
+
+.profile-avatar {
+  font-size: 65px;
+  color: #6c757d; /* Gray for the avatar, as in the screenshot */
+  margin-bottom: 10px; /* Reduced margin to match spacing */
+  transition: color 0.3s ease;
+}
+
+[data-theme="dark"] .profile-avatar {
+  color: #adb5bd; /* Lighter gray for dark mode */
+}
+
+.profile-username {
+  font-family: 'Cairo', sans-serif; /* Use Cairo for Arabic support */
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #212529; /* Dark text for light mode */
+  margin: 0;
+  letter-spacing: 1px; /* Elegant spacing */
+  text-transform: uppercase; /* For a premium feel, as in the screenshot */
+}
+
+[data-theme="dark"] .profile-username {
+  color: #e9ecef; /* Light text for dark mode */
+}
+
+.profile-status {
+  display: inline-block;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #ffffff; /* White text */
+  background: #28a745; /* Green background for "Online", as in the screenshot */
+  padding: 5px 15px;
+  border-radius: 20px;
+  margin-top: 10px;
+  transition: background 0.3s ease;
+}
+
+.profile-status:empty::before {
+  content: "غير متصل"; /* "Offline" in Arabic */
+  color: #ffffff; /* White text */
+  background: #dc3545; /* Red for offline */
+  padding: 5px 15px;
+  border-radius: 20px;
+}
+
+.profile-details {
+  border-radius: 0; /* Remove border-radius to match the screenshot */
+  padding: 15px 0; /* Adjusted padding to match the screenshot */
+  margin-bottom: 20px;
+}
+
+.profile-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px; /* Reduced margin to match spacing */
+  font-family: 'Cairo', sans-serif;
+  font-size: 1rem;
+  color: #212529; /* Dark text for light mode, as in the screenshot */
+  padding: 8px 0;
+  border-bottom: 1px solid rgb(200, 200, 200); /* Light gray separator in light mode */
+}
+
+[data-theme="dark"] .profile-info {
+  color: #e9ecef; /* Light text for dark mode */
+  border-bottom: 1px solid rgb(80, 80, 80); /* Dark gray separator in dark mode */
+}
+
+.profile-info:last-child {
+  border-bottom: none; /* Remove border for the last item */
+}
+
+.profile-icon {
+  font-size: 1.2rem;
+  color: #4a90e2; /* Blue for icons, as in the screenshot */
+  margin-right: 15px;
+}
+
+[data-theme="dark"] .profile-icon {
+  color: #4a90e2; /* Same blue for dark mode */
+}
+
+.profile-info strong {
+  color: #212529; /* Dark text for light mode */
+  margin-right: 5px;
+  font-weight: 600;
+}
+
+[data-theme="dark"] .profile-info strong {
+  color: #e9ecef; /* Light text for dark mode */
+}
+
+.profile-info span {
+  color: #212529; /* Dark text for light mode */
+}
+
+[data-theme="dark"] .profile-info span {
+  color: #e9ecef; /* Light text for dark mode */
+}
+
+.profile-actions {
+  display: flex;
+  justify-content: center; /* Center the buttons to match the screenshot */
+  gap: 12px; /* Space between buttons */
+  margin-top: 20px;
+}
+
+.profile-actions .btn {
+  font-family: 'Cairo', sans-serif;
+  padding: 10px 20px;
+  border-radius: 20px; /* Slightly less rounded to match the screenshot */
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: none;
+  transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  box-shadow: 0 2px 8px rgb(0, 0, 0); /* Solid black shadow */
+  box-shadow-opacity: 0.1; /* Control shadow opacity separately */
+}
+
+.profile-actions .btn:hover {
+  transform: translateY(-2px); /* Subtle lift on hover */
+  box-shadow: 0 4px 12px rgb(0, 0, 0); /* Solid black shadow */
+  box-shadow-opacity: 0.15; /* Control shadow opacity separately */
+}
+
+.profile-actions .btn-primary {
+  background: #4a90e2; /* Blue background for "Message", as in the screenshot */
+  color: #ffffff; /* White text */
+}
+
+.profile-actions .btn-primary:hover {
+  background: #1e90ff; /* Slightly lighter blue for hover */
+}
+
+.profile-actions .btn-secondary {
+  background: #6c757d; /* Gray background for "Close", as in the screenshot */
+  color: #ffffff; /* White text */
+}
+
+.profile-actions .btn-secondary:hover {
+  background: #5a6268; /* Slightly darker gray for hover */
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Responsive Design for Phones */
+@media (max-width: 576px) {
+  .profile-modal-content {
+    width: 95%;
+    padding: 20px;
+    max-width: 340px;
+  }
+
+  .profile-username {
+    font-size: 1.4rem;
+  }
+
+  .profile-avatar {
+    font-size: 55px;
+  }
+
+  .profile-info {
+    font-size: 0.9rem;
+  }
+
+  .profile-actions .btn {
+    font-size: 0.85rem;
+    padding: 8px 16px;
+  }
+
+  .profile-details {
+    padding: 10px 0; /* Adjusted for smaller screens */
+  }
+}

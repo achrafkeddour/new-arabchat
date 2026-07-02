@@ -1,0 +1,72 @@
+/* Enhanced Responsive Design */
+@media (max-width: 768px) {
+.user-list {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 999;
+    padding-bottom: 50px;
+}
+.user-list.active { display: flex !important; }
+
+.conversation-view {
+    display: flex !important;
+    width: 100%;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+.message { max-width: 90%; }
+
+.chat-input {
+    padding: 8px;
+    position: sticky;
+    bottom: 0;
+    z-index: 998;
+}
+
+.chat-input textarea {
+    height: 36px;
+    font-size: 0.85rem;
+}
+
+.user-list-header {
+    padding: 8px 10px;
+}
+
+.conversation-header {
+    min-height: 60px;
+    padding: 5px 8px;
+}
+
+.header-actions .btn {
+    width: 30px;
+    height: 30px;
+    font-size: 0.9rem;
+}
+
+.modal-content { max-width: 90%; }
+.local-video { width: 80px; height: 60px; }
+.remote-video { max-width: 100%; }
+}
+
+@media (max-width: 576px) {
+.chat-input {
+    padding: 6px 8px;
+}
+
+.chat-input textarea {
+    height: 40px;
+}
+
+.user-list-header h5 { font-size: 1rem; }
+.conversation-header h5 { font-size: 1rem; }
+.message { font-size: 0.8rem; padding: 6px 10px; }
+.message-img { max-width: 120px; }
+.modal-content { padding: 15px; }
+.feature-btn { width: 30px; height: 30px; }
+}

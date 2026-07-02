@@ -1,0 +1,32 @@
+.
+├── authController.js
+├── chatController.js
+├── database.js
+├── public
+│   ├── chat
+│   │   ├── chatCSS
+│   │   │   ├── ai.css
+│   │   │   ├── responsive.css
+│   │   │   ├── styles.css
+│   │   │   └── windows
+│   │   │       ├── conversation.css
+│   │   │       ├── profile.css
+│   │   │       └── search.css
+│   │   ├── chat.html
+│   │   ├── messages.js
+│   │   ├── socket.js
+│   │   ├── ui.js
+│   │   ├── users.js
+│   │   └── webrtc.js
+│   ├── indexCSS
+│   │   └── design.css
+│   ├── index.html
+│   ├── registerCSS
+│   │   └── design.css
+│   ├── register.html
+│   ├── site.png
+│   └── uploads
+│       └── 1744401535201-948857651-btsmachine.png
+├── server.js
+├── tables
+└── z_architecture

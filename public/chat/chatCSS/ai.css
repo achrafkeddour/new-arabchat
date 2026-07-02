@@ -1,0 +1,52 @@
+/* Style for the AI Assistant in the user list */
+.user-item.ai-assistant {
+background: linear-gradient(135deg, #283df5, #9e29ff); /* Colorful gradient: red to teal */
+color: #fff; /* White text for contrast */
+font-weight: bold; /* Make it stand out */
+border-bottom: 2px solid var(--card-border); /* Separator from other users */
+position: sticky; /* Stays at the top when scrolling */
+top: 0;
+z-index: 10; /* Ensures it’s above other items */
+}
+
+/* Hover effect for AI Assistant */
+.user-item.ai-assistant:hover {
+background: linear-gradient(135deg, #ff0606, #033d64); /* Slightly lighter gradient on hover */
+transform: none; /* Disable the translateX shift since it’s sticky */
+}
+
+/* Ensure the online status dot remains visible */
+.user-item.ai-assistant .online-status.online {
+background-color: #fff; /* White dot for contrast on gradient */
+border: 1px solid #4ecdc4; /* Teal border for definition */
+}
+
+
+/* Style for AI Assistant messages in the chat */
+.message.ai-message {
+background: #f0e6ff; /* Light purple background */
+border-left: 4px solid #8a4af0; /* Purple accent on the left */
+color: #2c3e50; /* Dark text for readability */
+}
+
+/* Optional: Hover effect for AI messages */
+.message.ai-message:hover {
+background: #e6d9ff; /* Slightly darker purple on hover */
+}
+
+
+.message-button-container {
+text-align: center;
+}
+
+.message-user-btn {
+background-color: #4a90e2;
+border: none;
+padding: 8px 16px;
+font-size: 14px;
+transition: background-color 0.3s;
+}
+
+.message-user-btn:hover {
+background-color: #357abd;
+}

@@ -1,0 +1,206 @@
+/* Search Users Modal Styles */
+#userSearchModal .modal-dialog {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Ensure it centers vertically */
+  }
+  
+  #userSearchModal .modal-content {
+    background: #ffffff; /* White background for light mode */
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgb(0, 0, 0); /* Solid black shadow */
+    box-shadow-opacity: 0.15; /* Control shadow opacity separately */
+    width: 90%;
+    max-width: 400px;
+    padding: 20px;
+    position: relative;
+    border: 2px solid #4a90e2; /* Blue border */
+    transform: translateY(20px); /* Start position for animation */
+    opacity: 0;
+    transition: transform 0.5s ease, opacity 0.5s ease;
+  }
+  
+  [data-theme="dark"] #userSearchModal .modal-content {
+    background: #000000; /* Black background for dark mode */
+  }
+  
+  #userSearchModal.show .modal-content {
+    transform: translateY(0); /* Smooth slide-in */
+    opacity: 1;
+  }
+  
+  /* Add a subtle geometric pattern as a background accent */
+  #userSearchModal .modal-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><path fill="none" stroke="rgb(74, 144, 226)" stroke-opacity="0.1" stroke-width="1" d="M0 10h20M10 0v20M2 2l16 16M2 18L18 2"/></svg>'); /* Same geometric pattern */
+    opacity: 0.05; /* Very subtle */
+    z-index: -1;
+  }
+  
+  #userSearchModal .modal-header {
+    border-bottom: 1px solid rgb(200, 200, 200); /* Light gray separator in light mode */
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+  }
+  
+  [data-theme="dark"] #userSearchModal .modal-header {
+    border-bottom: 1px solid rgb(80, 80, 80); /* Dark gray separator in dark mode */
+  }
+  
+  #userSearchModal .modal-title {
+    font-family: 'Cairo', sans-serif; /* Use Cairo for Arabic support */
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #212529; /* Dark text for light mode */
+    letter-spacing: 1px; /* Elegant spacing */
+    text-transform: uppercase; /* For a premium feel */
+  }
+  
+  [data-theme="dark"] #userSearchModal .modal-title {
+    color: #e9ecef; /* Light text for dark mode */
+  }
+  
+  #userSearchModal .btn-close {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    color: #6c757d; /* Gray for light mode */
+    transition: color 0.3s ease;
+  }
+  
+  [data-theme="dark"] #userSearchModal .btn-close {
+    color: #adb5bd; /* Lighter gray for dark mode */
+  }
+  
+  #userSearchModal .btn-close:hover {
+    color: #4a90e2; /* Blue on hover */
+  }
+  
+  #userSearchModal .modal-body {
+    padding: 0;
+  }
+  
+  /* Style the search input */
+  #userSearchInput {
+    font-family: 'Cairo', sans-serif;
+    font-size: 1rem;
+    padding: 10px 15px;
+    border-radius: 20px;
+    border: 1px solid #ced4da; /* Light gray border for light mode */
+    color: #212529; /* Dark text for light mode */
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  [data-theme="dark"] #userSearchInput {
+    border: 1px solid #495057; /* Dark gray border for dark mode */
+    color: #e9ecef; /* Light text for dark mode */
+  }
+  
+  #userSearchInput:focus {
+    border-color: #4a90e2; /* Blue border on focus */
+    box-shadow: 0 0 8px rgb(74, 144, 226); /* Solid blue glow */
+    box-shadow-opacity: 0.2; /* Control shadow opacity separately */
+    outline: none;
+  }
+  
+  #userSearchInput::placeholder {
+    color: #6c757d; /* Gray for light mode */
+    font-family: 'Cairo', sans-serif;
+  }
+  
+  [data-theme="dark"] #userSearchInput::placeholder {
+    color: #adb5bd; /* Lighter gray for dark mode */
+  }
+  
+  .user-search-results {
+    max-height: 300px; /* Limit height to prevent overflow */
+    overflow-y: auto;
+    padding: 0 10px;
+    margin-top: 15px;
+  }
+  
+  .user-search-results .list-group-item {
+    border: none;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    padding: 12px 15px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1rem;
+    color: #212529; /* Dark text for light mode */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.3s ease, transform 0.2s ease;
+  }
+  
+  [data-theme="dark"] .user-search-results .list-group-item {
+    color: #e9ecef; /* Light text for dark mode */
+  }
+  
+  .user-search-results .list-group-item:hover {
+    background: #4a90e2; /* Blue background on hover */
+    color: #ffffff; /* White text on hover */
+    transform: translateX(5px); /* Slight slide on hover */
+  }
+  
+  .user-search-results .list-group-item small {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #6c757d; /* Gray for light mode */
+  }
+  
+  [data-theme="dark"] .user-search-results .list-group-item small {
+    color: #000000; /* Lighter gray for dark mode */
+  }
+
+  [data-theme="dark"] .user-search-results .list-group-item {
+    color: #000000; /
+  }
+  
+  .user-search-results .list-group-item small:empty::before {
+    content: "غير متصل"; /* "Offline" in Arabic */
+    color: #dc3545; /* Red for offline */
+  }
+  
+  /* Override the default Bootstrap modal backdrop */
+  .modal-backdrop {
+    background-color: #dee2e6; /* Light gray backdrop for light mode */
+    opacity: 0.9 !important; /* Slightly transparent to show some depth */
+  }
+  
+  [data-theme="dark"] .modal-backdrop {
+    background-color: #212529; /* Dark gray backdrop for dark mode */
+  }
+  
+  /* Responsive Design for Phones */
+  @media (max-width: 576px) {
+    #userSearchModal .modal-content {
+      width: 95%;
+      max-width: 340px;
+      padding: 15px;
+    }
+  
+    #userSearchModal .modal-title {
+      font-size: 1.3rem;
+    }
+  
+    #userSearchInput {
+      font-size: 0.9rem;
+      padding: 8px 12px;
+    }
+  
+    .user-search-results .list-group-item {
+      font-size: 0.9rem;
+      padding: 10px 12px;
+    }
+  
+    .user-search-results .list-group-item small {
+      font-size: 0.8rem;
+    }
+  }

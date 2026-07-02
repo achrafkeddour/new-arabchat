@@ -1,0 +1,155 @@
+/* enhancements.css
+   Styles for: conversation presence line, date separators, unread badges,
+   scroll-to-bottom button, image preview, and textarea auto-grow.
+   Kept in its own file so these additions are easy to review or revert
+   without touching the original stylesheets. */
+
+/* --- Conversation header: title + presence line --- */
+.conversation-title-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0; /* allow text truncation inside a flex child */
+}
+
+.conversation-title-wrap h5 {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.conversation-presence {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.2;
+}
+
+/* --- Date separators inside the messages list --- */
+.date-separator {
+  display: flex;
+  justify-content: center;
+  margin: 14px 0;
+}
+
+.date-separator span {
+  background: var(--secondary-bg);
+  color: var(--text-color);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 14px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  opacity: 0.85;
+}
+
+/* --- Unread badges in the user list --- */
+/* .user-item already has position: relative in styles.css */
+.unread-badge {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--red-accent);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  line-height: 18px;
+  text-align: center;
+  border-radius: 9px;
+  padding: 0 5px;
+}
+
+/* --- Scroll-to-bottom button --- */
+/* .conversation-view already has position: relative in styles.css */
+.scroll-to-bottom-btn {
+  position: absolute;
+  right: 20px;
+  bottom: 90px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent-blue);
+  color: #fff;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.scroll-to-bottom-btn:hover {
+  transform: translateY(-2px);
+}
+
+.scroll-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: var(--red-accent);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  min-width: 16px;
+  height: 16px;
+  line-height: 16px;
+  text-align: center;
+  border-radius: 8px;
+  padding: 0 4px;
+}
+
+/* --- Image preview before sending --- */
+.chat-input {
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-input-row {
+  width: 100%;
+}
+
+.image-preview-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  padding: 6px 10px;
+  background: var(--accent-white);
+  border-radius: 10px;
+}
+
+.image-preview-container img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.remove-preview-btn {
+  background: var(--red-accent);
+  color: #fff;
+  border: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.image-sending-label {
+  font-size: 0.85rem;
+  color: var(--text-color);
+  margin-left: auto;
+}
+
+/* --- Textarea auto-grow --- */
+.chat-input textarea {
+  overflow-y: auto;
+  max-height: 120px;
+  transition: height 0.1s ease;
+}
